@@ -868,10 +868,23 @@ public class ReminderApp extends JFrame {
     }
 
     // ================= MAIN =================
-    public static void main(String[] args) {
+public static void main(String[] args) {
 
-        SwingUtilities.invokeLater(
-                ReminderApp::new
-        );
+    String docker = System.getenv("RUNNING_IN_DOCKER");
+
+    // Docker Console Mode
+    if (docker != null && docker.equals("true")) {
+
+        reminderManager manager = new reminderManager();
+
+        manager.startConsoleMode();
+
+        return;
     }
+
+    // Local GUI Mode
+    javax.swing.SwingUtilities.invokeLater(
+            ReminderApp::new
+    );
+}
 }

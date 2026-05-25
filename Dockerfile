@@ -2,6 +2,8 @@ FROM eclipse-temurin:17
 
 WORKDIR /app
 
-COPY target/event-reminder-systemmm-1.0-SNAPSHOT.jar app.jar
+ENV RUNNING_IN_DOCKER=true
 
-ENTRYPOINT ["java","-cp","app.jar","com.rithwija.Executer"]
+COPY target/event-reminder-systemmm-1.0-SNAPSHOT-jar-with-dependencies.jar app.jar
+
+ENTRYPOINT ["java","-jar","app.jar"]
